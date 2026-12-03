@@ -1,0 +1,14 @@
+dist/
+outputs/
+.local/
+.env*
+!.env.example
+.dev.vars*
+.wrangler/
+node_modules/
+.sites-runtime/
+
+.tmp/
+.browsers/
+test-results/
+playwright-report/

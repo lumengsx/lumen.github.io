@@ -1,0 +1,138 @@
+RESULTADOS LOCAIS — 02/12/2026
+Meta e Blob substituídos por respostas controladas nos testes; nenhuma publicação real no Instagram.
+Banco SQLite local, worker real e Chromium.
+
+==== backend-release.log ====
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node --test tests/*.test.mjs
+
+✔ six simultaneous videos create concurrently and publish once under overlapping runners (76.860926ms)
+✔ six together jobs share exactly the same timestamp and do not start early (21.835179ms)
+✔ sequence calculates one-minute slots; individual preserves arbitrary order and repeated times (12.14288ms)
+✔ slow Meta video does not block five ready videos or immediate dispatch of a scheduled job (34.86823ms)
+✔ individual and shared cover mapping survives order changes and reaches actual container parameters (15.312939ms)
+✔ failed creation backs off independently, recovers without duplicate publication (34.0988ms)
+✔ bulk actions enforce ownership, refuse in-flight publication, and reschedule/cancel exact selection (8.480066ms)
+✔ database concurrency setting limits containers but never leases waiting Meta work (27.160639ms)
+✔ single scheduled post PATCH now dispatches immediately without cron (11.922451ms)
+✔ diagnostic checks new columns, Blob bytes, HEAD, Range and reports cleanup separately (7.545809ms)
+✔ only sequential batch enforces its selected interval while unrelated jobs publish (29.232316ms)
+✔ explicit Meta rate limit pauses safely and resumes without resubmitting confirmed publications (25.839905ms)
+✔ publish-now overrides the selected sequential slot without waiting for its slow predecessor (17.055383ms)
+✔ future shared scheduling is not rejected by a publishing quota exhausted today (4.138636ms)
+✔ Blob completion validates remote metadata and persists exactly once (10.09496ms)
+✔ Blob completion rejects a foreign owner and mismatched bytes (5.106694ms)
+✔ Blob token generation requires a session and same-origin mutation headers (12.447436ms)
+✔ unsigned Blob completion callback cannot insert an upload (3.922172ms)
+✔ JPEG cover completion verifies Blob metadata and stores image MIME idempotently (5.580412ms)
+✔ migration upgrades the existing Turso schema once and preserves tokens and accounts (298.404962ms)
+✔ Vercel adapter strips forged identity headers before reading private APIs (4.46853ms)
+✔ manual 0000/0001 database upgrades additively and retains every legacy row and column value (8.180637ms)
+✔ profile sync fetches real followers, caches and collapses concurrent calls (37.66443ms)
+✔ failed sync labels stored data stale and records backoff (9.788291ms)
+✔ details and comments require media authorization for the selected account (5.61918ms)
+✔ unsupported insight remains null while other metrics survive (12.538797ms)
+✔ batch is atomic, persists schedules and is idempotent under concurrency (22.73266ms)
+✔ invalid final batch item leaves no partial schedules (3.676044ms)
+✔ batch respects live publishing quota (3.046934ms)
+✔ large upload reservations enforce aggregate quota atomically (3.033595ms)
+✔ rate usage headers pause following requests across endpoints (3.887751ms)
+✔ overdue jobs progress independently under simultaneous ticks (12.064754ms)
+✔ local rate protection pauses publication before submission without marking it uncertain (4.332576ms)
+✔ AES-GCM encrypts and detects tampering (16.27644ms)
+✔ media signature binds key and expiry (2.718633ms)
+✔ anonymous users cannot access records (11.518758ms)
+✔ cross-origin mutations are rejected (3.071871ms)
+✔ bootstrap exposes no tokens (12.585412ms)
+✔ tenant records stay isolated (28.390507ms)
+✔ duplicate request key creates one draft (4.144976ms)
+✔ schedule is blocked without a live scheduler (3.072483ms)
+✔ caption length, past schedules and invalid timezones rejected (0.560758ms)
+✔ draft can be edited then cancelled (4.91083ms)
+✔ disconnect removes the token and cancels pending schedules, preserving history (3.971016ms)
+✔ job endpoint requires its own service secret (2.494779ms)
+✔ scheduler creates one container, then publishes once under overlapping ticks (13.637745ms)
+✔ ambiguous publish response stops retries and records review status (7.94764ms)
+✔ worker restart never retries a stale in-flight publish (5.878336ms)
+✔ interrupted first comment is never posted twice (9.136087ms)
+✔ OAuth states are single-use and bound to visitor nonce and owner (9.986708ms)
+✔ OAuth accepts array-shaped official response and an unavailable optional biography (9.949983ms)
+✔ public delivery rejects unsigned, expired and modified capability links (6.349692ms)
+✔ signed delivery streams the requested byte range without user identity (10.119326ms)
+✔ Unified login uses configured Facebook OAuth and accepts hex encryption key (10.130543ms)
+✔ diagnostics verifies database and reports missing services independently (5.919248ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.484785
+
+
+==== check-release.log ====
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> check
+> node scripts/check.mjs
+
+JavaScript syntax checked across the project.
+
+
+==== typecheck-release.log ====
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> typecheck
+> tsc -p tsconfig.json
+
+
+
+==== build-release.log ====
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> node scripts/build-vercel.mjs
+
+
+
+==== validate-release.log ====
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> validate
+> node scripts/validate-artifact.mjs
+
+Build Vercel e interface verificados.
+
+
+==== browser-release.log ====
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:ui
+> playwright test
+
+[WebServer] (node:119) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+[WebServer] (node:132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 10 tests using 1 worker
+
+(node:140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 tests/ui/mobile.spec.js:39:1 › mobile drawer scrolls independently, closes outside and on navigation (716ms)
+  ✓   2 tests/ui/mobile.spec.js:73:1 › wizard reaches review with real progress callback and custom schedules (2.3s)
+  ✓   3 tests/ui/mobile.spec.js:124:1 › no horizontal overflow and details action is reachable (573ms)
+  ✓   4 tests/ui/mobile.spec.js:156:1 › detail modal shows real zero, unavailable metrics and comment replies (955ms)
+  ✓   5 tests/ui/mobile.spec.js:229:1 › responsive layouts remain within the viewport and X closes drawer (936ms)
+  ✓   6 tests/ui/mobile.spec.js:257:1 › all four batch modes preview exact shared timestamps, one-minute slots and preserve individual times when reordered (213ms)
+  ✓   7 tests/ui/mobile.spec.js:289:1 › gallery cover can be cropped, shared, overridden, removed and kept with the video after reorder (1.2s)
+  ✓   8 tests/ui/mobile.spec.js:346:1 › frame selector uses a decoded video frame and Escape leaves the batch open (507ms)
+  ✓   9 tests/ui/mobile.spec.js:383:1 › mobile publication cards expose bulk actions and live batch states without overflow (674ms)
+  ✓  10 tests/ui/mobile.spec.js:433:1 › stored JPEG covers render as images and cannot be selected as Reel videos (127ms)
+
+  10 passed (9.8s)
+

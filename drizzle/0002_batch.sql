@@ -1,0 +1,21 @@
+-- Execute once, after 0000 and 0001, BEFORE deploying the new code.
+BEGIN TRANSACTION;
+ALTER TABLE posts ADD COLUMN batch_id TEXT;
+ALTER TABLE posts ADD COLUMN publish_mode TEXT NOT NULL DEFAULT 'individual';
+ALTER TABLE posts ADD COLUMN sequence_interval_ms INTEGER NOT NULL DEFAULT 60000;
+ALTER TABLE posts ADD COLUMN cover_upload_id TEXT;
+ALTER TABLE posts ADD COLUMN thumb_offset INTEGER;
+ALTER TABLE posts ADD COLUMN stage TEXT NOT NULL DEFAULT 'waiting';
+ALTER TABLE posts ADD COLUMN started_at INTEGER;
+ALTER TABLE posts ADD COLUMN completed_at INTEGER;
+ALTER TABLE posts ADD COLUMN container_created_at INTEGER;
+ALTER TABLE posts ADD COLUMN lease_token TEXT;
+ALTER TABLE posts ADD COLUMN poll_count INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE posts ADD COLUMN permalink TEXT;
+CREATE INDEX posts_batch ON posts(owner,batch_id);
+CREATE INDEX posts_leases ON posts(lease_until,status);
+CREATE TABLE IF NOT EXISTS lumen_migrations (name TEXT PRIMARY KEY, applied_at INTEGER NOT NULL);
+INSERT OR IGNORE INTO lumen_migrations VALUES ('0000_lumen.sql',CAST(strftime('%s','now') AS INTEGER)*1000);
+INSERT OR IGNORE INTO lumen_migrations VALUES ('0001_studio.sql',CAST(strftime('%s','now') AS INTEGER)*1000);
+INSERT OR IGNORE INTO lumen_migrations VALUES ('0002_batch.sql',CAST(strftime('%s','now') AS INTEGER)*1000);
+COMMIT;

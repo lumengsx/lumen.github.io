@@ -1,0 +1,9 @@
+{
+  "name": "lumen-media-scheduler",
+  "main": "worker/gateway.js",
+  "compatibility_date": "2026-11-01",
+  "triggers": { "crons": ["* * * * *"] },
+  "vars": {
+    "SITE_ORIGIN": "https://lumen-instagram-studio.autumnbell3.chatgpt.site"
+  }
+}

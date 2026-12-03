@@ -1,0 +1,12 @@
+CREATE TABLE accounts (id TEXT PRIMARY KEY, owner TEXT NOT NULL, ig_id TEXT NOT NULL, username TEXT NOT NULL, profile TEXT NOT NULL, token TEXT NOT NULL, expires_at INTEGER NOT NULL, refreshed_at INTEGER NOT NULL, created_at INTEGER NOT NULL, active INTEGER NOT NULL DEFAULT 1, UNIQUE(owner,ig_id));
+CREATE INDEX accounts_owner ON accounts(owner);
+CREATE TABLE oauth_states (id TEXT PRIMARY KEY, owner TEXT NOT NULL, nonce TEXT NOT NULL, expires_at INTEGER NOT NULL);
+CREATE TABLE uploads (id TEXT PRIMARY KEY, owner TEXT NOT NULL, name TEXT NOT NULL, size INTEGER NOT NULL, mime TEXT NOT NULL, created_at INTEGER NOT NULL);
+CREATE INDEX uploads_owner ON uploads(owner);
+CREATE TABLE posts (id TEXT PRIMARY KEY, owner TEXT NOT NULL, account_id TEXT NOT NULL REFERENCES accounts(id), upload_id TEXT NOT NULL, caption TEXT NOT NULL, hashtags TEXT NOT NULL, first_comment TEXT NOT NULL, scheduled_at INTEGER, timezone TEXT NOT NULL, status TEXT NOT NULL, container_id TEXT, media_id TEXT, comment_id TEXT, comment_status TEXT NOT NULL DEFAULT 'pending', attempts INTEGER NOT NULL DEFAULT 0, next_attempt INTEGER NOT NULL DEFAULT 0, lease_until INTEGER NOT NULL DEFAULT 0, error TEXT, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL, request_key TEXT NOT NULL, UNIQUE(owner,request_key));
+CREATE INDEX posts_due ON posts(status,scheduled_at,next_attempt);
+CREATE INDEX posts_owner ON posts(owner,account_id);
+CREATE TABLE events (id TEXT PRIMARY KEY, owner TEXT NOT NULL, post_id TEXT, kind TEXT NOT NULL, message TEXT NOT NULL, read_at INTEGER, created_at INTEGER NOT NULL);
+CREATE INDEX events_owner ON events(owner,created_at);
+CREATE TABLE runtime (id TEXT PRIMARY KEY, value TEXT NOT NULL, updated_at INTEGER NOT NULL);
+CREATE TABLE usage (owner TEXT NOT NULL, day TEXT NOT NULL, count INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(owner,day));
