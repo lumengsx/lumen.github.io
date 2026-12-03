@@ -296,7 +296,7 @@ export async function studio(req, e, ctx, h) {
       !["video/mp4", "video/quicktime", "image/jpeg"].includes(d.mime) ||
       !Number.isSafeInteger(d.size) ||
       d.size <= 0 ||
-      d.size > (d.mime === "image/jpeg" ? 8 * 1024 ** 2 : 1024 ** 3) ||
+      d.size > (d.mime === "image/jpeg" ? 8 * 1024 ** 2 : (e.STORAGE_PROVIDER === "Supabase Storage" ? 50 * 1000 ** 2 : 1024 ** 3)) ||
       typeof d.name !== "string"
     )
       fail("Selecione MP4 ou MOV de até 1 GB.");
@@ -316,11 +316,11 @@ export async function studio(req, e, ctx, h) {
       owner,
       now(),
       d.size,
-      2 * 1024 ** 3,
+      e.STORAGE_PROVIDER === "Supabase Storage" ? 800 * 1000 ** 2 : 2 * 1024 ** 3,
     );
     if (!r.meta.changes)
       fail(
-        "Seu espaço de 2 GB está cheio ou reservado por outros envios.",
+        "Seu espaço está cheio ou reservado por outros envios.",
         413,
       );
     return json({ id, pathname: "lumen/" + id });

@@ -4691,9 +4691,9 @@ function library() {
           btn("Enviar meus primeiros vídeos", "upload", "upload", "primary"),
         ) +
         "</section>") +
-    '<p class="muted" style="font-size:12px;margin-top:20px">MP4 ou MOV · Até 1 GB por arquivo · ' +
+    '<p class="muted" style="font-size:12px;margin-top:20px">MP4 ou MOV · Até 50 MB por arquivo · ' +
     fmt(S.uploads.reduce((sum, x) => sum + x.size, 0) / 1024 / 1024) +
-    " MB de 2 GB usados</p>"
+    " MB de 800 MB usados</p>"
   );
 }
 function analytics() {
@@ -4830,7 +4830,7 @@ let diagnosticResult = null;
 function diagnosticPanel() {
   const names = {
     turso: "Turso",
-    blob: "Cloudflare R2",
+    blob: "Supabase Storage",
     blob_cleanup: "Limpeza do arquivo de diagnóstico",
     media: "Entrega de mídia",
     instagram: "Instagram",
@@ -4878,7 +4878,7 @@ function settings() {
       "secondary",
       'style="margin-top:12px;font-size:11px"',
     ) +
-    '<p style="margin-top:20px">Configure as credenciais em Settings → Variables and Secrets do Worker. Elas nunca são solicitadas em formulários do navegador.</p><code class="config-code">INSTAGRAM_APP_ID<br>INSTAGRAM_APP_SECRET<br>TOKEN_ENCRYPTION_KEY<br>PUBLIC_MEDIA_BASE_URL<br>MEDIA_SIGNING_SECRET<br>CRON_SECRET<br>TURSO_DATABASE_URL<br>TURSO_AUTH_TOKEN<br>MEDIA_BUCKET (binding R2)<br>OPENAI_API_KEY (opcional)</code><p>Para atender clientes, solicite acesso avançado às permissões de perfil, publicação, comentários e insights. O acesso padrão permite começar com contas de teste autorizadas.</p><a href="https://developers.facebook.com/documentation/instagram-platform/" target="_blank" rel="noopener noreferrer">Documentação oficial da Meta</a></div></section><section class="panel"><div class="panel-header"><h2>Seu jeito de trabalhar</h2></div><div class="panel-content"><div class="toggle-row"><div><h3>Tema escuro</h3><p class="muted" style="font-size:12px;margin-top:5px">Um ambiente confortável para criar.</p></div><button class="switch ' +
+    '<p style="margin-top:20px">Configure as credenciais em Settings → Variables and Secrets do Worker. Elas nunca são solicitadas em formulários do navegador.</p><code class="config-code">INSTAGRAM_APP_ID<br>INSTAGRAM_APP_SECRET<br>TOKEN_ENCRYPTION_KEY<br>PUBLIC_MEDIA_BASE_URL<br>MEDIA_SIGNING_SECRET<br>CRON_SECRET<br>TURSO_DATABASE_URL<br>TURSO_AUTH_TOKEN<br>SUPABASE_URL e SUPABASE_SECRET_KEY<br>OPENAI_API_KEY (opcional)</code><p>Para atender clientes, solicite acesso avançado às permissões de perfil, publicação, comentários e insights. O acesso padrão permite começar com contas de teste autorizadas.</p><a href="https://developers.facebook.com/documentation/instagram-platform/" target="_blank" rel="noopener noreferrer">Documentação oficial da Meta</a></div></section><section class="panel"><div class="panel-header"><h2>Seu jeito de trabalhar</h2></div><div class="panel-content"><div class="toggle-row"><div><h3>Tema escuro</h3><p class="muted" style="font-size:12px;margin-top:5px">Um ambiente confortável para criar.</p></div><button class="switch ' +
     (document.documentElement.classList.contains("dark") ? "on" : "") +
     '" data-action="theme" aria-label="Alternar tema escuro" role="switch" aria-checked="' +
     document.documentElement.classList.contains("dark") +
@@ -5070,7 +5070,7 @@ function openComposer(post = null, date = null, upload = null, ai = false) {
       .join("") +
     '</select></div><div class="form-section-title">Vídeo do Reel</div><label class="dropzone" id="dropzone">' +
     icon("upload") +
-    '<b>Solte seus vídeos aqui ou escolha os arquivos</b><span>MP4 ou MOV · Até 1 GB · Vários vídeos geram publicações individuais</span><input id="video-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" ' +
+    '<b>Solte seus vídeos aqui ou escolha os arquivos</b><span>MP4 ou MOV · Até 50 MB · Vários vídeos geram publicações individuais</span><input id="video-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" ' +
     (post ? "disabled" : "") +
     ' aria-label="Enviar vídeos"></label><div class="upload-list" id="composer-uploads">' +
     (S.composer.upload_id
@@ -5221,8 +5221,8 @@ async function filesSelected(files, libraryOnly = false) {
   if (!libraryOnly) S.composer.busy = true;
   let succeeded = 0;
   for (const file of files) {
-    if (file.size > 1024 ** 3 || !/\.(mp4|mov)$/i.test(file.name)) {
-      toast(file.name + ": envie MP4 ou MOV até 1 GB.", true);
+    if (file.size > 50 * 1000 ** 2 || !/\.(mp4|mov)$/i.test(file.name)) {
+      toast(file.name + ": envie MP4 ou MOV até 50 MB.", true);
       continue;
     }
     const mime =
@@ -5782,7 +5782,7 @@ function showUpload() {
     "Envie vídeos para o seu acervo.",
     '<label class="dropzone">' +
       icon("upload") +
-      '<b>Escolha ou solte seus vídeos aqui</b><span>MP4 ou MOV · Até 1 GB por arquivo</span><input id="library-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" multiple aria-label="Enviar arquivos para o acervo"></label><div class="upload-list" id="upload-progress"></div>',
+      '<b>Escolha ou solte seus vídeos aqui</b><span>MP4 ou MOV · Até 50 MB por arquivo</span><input id="library-input" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" multiple aria-label="Enviar arquivos para o acervo"></label><div class="upload-list" id="upload-progress"></div>',
     btn("Concluir", "close-modal", "", "primary"),
     true,
   );
@@ -6246,7 +6246,7 @@ function drawBatch() {
     body +=
       '<label class="dropzone"><b>Selecione ' +
       B.count +
-      ' vídeos na galeria</b><span>MP4 ou MOV · até 1 GB por vídeo</span><input id="batch-files" type="file" multiple accept="video/mp4,video/quicktime,.mp4,.mov"></label><div class="sequence-list">' +
+      ' vídeos na galeria</b><span>MP4 ou MOV · até 50 MB por vídeo</span><input id="batch-files" type="file" multiple accept="video/mp4,video/quicktime,.mp4,.mov"></label><div class="sequence-list">' +
       B.items
         .map(
           (x, i) =>
@@ -6478,10 +6478,10 @@ async function addBatchFiles(files, index = null) {
   for (const file of files) {
     if (
       !/\.(mp4|mov)$/i.test(file.name) ||
-      file.size > 1024 ** 3 ||
+      file.size > 50 * 1000 ** 2 ||
       !file.size
     ) {
-      toast("Selecione MP4 ou MOV de até 1 GB.", true);
+      toast("Selecione MP4 ou MOV de até 50 MB.", true);
       continue;
     }
     if (index === null && B.items.length >= B.count) break;
@@ -6583,7 +6583,7 @@ async function uploadBatch(onlyIndex = null) {
           x.status = "Enviando vídeo · " + Math.floor(ev.percentage) + "%";
           updateUploadUI();
         });
-        x.status = "Confirmando arquivo no R2";
+        x.status = "Confirmando arquivo no Supabase";
         updateUploadUI();
         const r = await request("/api/uploads/complete", {
           method: "POST",

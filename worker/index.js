@@ -1115,6 +1115,12 @@ export async function tick(e, cron = false) {
     "SELECT * FROM posts WHERE status='published' AND first_comment<>'' AND comment_status='pending' LIMIT 8",
   );
   await Promise.all(comments.map((p) => publishComment(e, p)));
+  if (e.STORAGE_PROVIDER === "Supabase Storage" && e.BUCKET) {
+    const expired = await all(e, `SELECT u.id FROM uploads u WHERE EXISTS (SELECT 1 FROM posts p WHERE (p.upload_id=u.id OR p.cover_upload_id=u.id) AND p.status='published' AND p.media_id IS NOT NULL) AND NOT EXISTS (SELECT 1 FROM posts p WHERE (p.upload_id=u.id OR p.cover_upload_id=u.id) AND (p.status NOT IN ('published','cancelled') OR (p.status='published' AND p.media_id IS NULL))) LIMIT 12`);
+    for (const f of expired) {
+      try { await e.BUCKET.delete(f.id); await run(e,"DELETE FROM uploads WHERE id=?",f.id); } catch (err) { console.error("Media cleanup:",err.name); }
+    }
+  }
   const links = await all(
     e,
     "SELECT * FROM posts WHERE status='published' AND permalink IS NULL AND media_id IS NOT NULL LIMIT 6",

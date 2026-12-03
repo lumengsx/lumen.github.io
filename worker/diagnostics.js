@@ -56,7 +56,7 @@ export async function diagnose(
   let uploaded = false;
   try {
     await check("blob", async () => {
-      require(e.BUCKET, e.STORAGE_PROVIDER === "Cloudflare R2" ? "Configure o binding MEDIA_BUCKET." : "Configure BLOB_READ_WRITE_TOKEN e ALLOW_PUBLIC_MEDIA=true.");
+      require(e.BUCKET, e.STORAGE_PROVIDER === "Supabase Storage" ? "Configure SUPABASE_URL e SUPABASE_SECRET_KEY." : e.STORAGE_PROVIDER === "Cloudflare R2" ? "Configure o binding MEDIA_BUCKET." : "Configure BLOB_READ_WRITE_TOKEN e ALLOW_PUBLIC_MEDIA=true.");
       await e.BUCKET.put(key, new TextEncoder().encode("lumen-check"), {
         httpMetadata: { contentType: "text/plain" },
       });
