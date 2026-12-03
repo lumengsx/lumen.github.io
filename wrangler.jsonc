@@ -1,0 +1,11 @@
+{
+  "name": "lumen",
+  "main": "worker/cloudflare.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "assets": {"directory": "./cf-public", "binding": "ASSETS", "run_worker_first": true},
+  "r2_buckets": [{"binding": "MEDIA_BUCKET", "bucket_name": "lumen-media"}],
+  "triggers": {"crons": ["* * * * *"]},
+  "vars": {"ENABLE_PUBLISHING": "false", "PUBLISH_CONCURRENCY": "6"}
+}

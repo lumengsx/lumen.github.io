@@ -1000,7 +1000,7 @@ async function refreshTokens(e) {
   }
 }
 export async function tick(e, cron = false) {
-  if (!e.DB) return;
+  if (!e.DB || e.ENABLE_PUBLISHING === "false") return;
   if (cron)
     await run(
       e,
@@ -1036,10 +1036,11 @@ export async function tick(e, cron = false) {
   if (cron) await refreshTokens(e);
   const due = await all(
     e,
-    "SELECT id FROM posts WHERE status IN ('scheduled','processing') AND scheduled_at<=? AND next_attempt<=? AND lease_until<? ORDER BY next_attempt,scheduled_at LIMIT 100",
+    "SELECT id FROM posts WHERE status IN ('scheduled','processing') AND scheduled_at<=? AND next_attempt<=? AND lease_until<? ORDER BY next_attempt,scheduled_at LIMIT ?",
     now(),
     now(),
     now(),
+    Math.min(100, Math.max(1, Number(e.TICK_LIMIT) || 100)),
   );
   const deadline = now() + 90000;
   await pool(due, concurrency(e), async (item) => {
